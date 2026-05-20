@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borhan Uddin | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* মেনু বার এবং বাটনগুলোর পজিশন ঠিক করার জন্য */
+nav {
+    width: 100%;
+    padding: 20px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    background: transparent;
+    border-bottom: none !important; /* এই লাইনটিই দাগটি মুছে দেবে */
+}
+/* যদি বাটনগুলোকে আরেকটু নিচে নামাতে চান তবে নিচের মার্জিনটি বাড়ান */
+#theme-toggle, #music-toggle {
+    margin-top: 5px; 
+}
+        html {
+    scroll-behavior: smooth;
+}
+        /* --- স্মুথ পেজ ট্রানজিশন ইফেক্ট --- */
+        body {
+            animation: fadeInAnimation ease 0.8s;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fadeInAnimation {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        /* --- শুধুমাত্র মোবাইল স্ক্রিনের জন্য রেসপনসিভ ডিজাইন --- */
+@media (max-width: 768px) {
+    /* ওপরের মেনু বারকে ছিমছাম করা */
+    nav {
+        justify-content: center;
+        gap: 20px;
+        padding: 10px;
+    }
+
+    /* থিম টগল বাটনকে নিচের বাম কোণায় ভাসমান করা */
+    #theme-toggle {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        margin: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.6) !important; /* হালকা গ্লাসমরফিজম */
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%; /* পুরোপুরি গোল বাটন */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* মিউজিক বাটনকে নিচের ডান কোণায় ভাসমান করা */
+    #music-toggle {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        margin: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%; /* পুরোপুরি গোল বাটন */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+}
+        /* --- মিউজিক বাটন ডিজাইন --- */
+        #music-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #22c55e; /* শুরুতে মিউজিক অফ থাকলে হালকা সবুজ বা নীল দিতে পারেন */
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        #music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        }
+
+        /* মিউজিক চালু হলে বাটনটি যেভাবে স্পন্দন (Pulse) করবে */
+        .music-playing {
+            animation: music-pulse 1.2s infinite alternate;
+            color: #ef4444 !important; /* চালু হলে বাটনের রঙ লাল বা আকর্ষণীয় হবে */
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+
+        @keyframes music-pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        /* --- থিম কালার ভ্যারিয়েবলস --- */
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #ffffff;
+            --container-bg: rgba(255, 255, 255, 0.03);
+            --container-border: rgba(255, 255, 255, 0.1);
+            --h1-start: #fff;
+            --bio-color: #94a3b8;
+        }
+
+        /* যখন লাইট মোড একটিভ হবে তখন এই কালারগুলো কাজ করবে */
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --container-bg: rgba(255, 255, 255, 0.6);
+            --container-border: rgba(15, 23, 42, 0.1);
+            --h1-start: #0f172a;
+            --bio-color: #475569;
+        }
+
+        /* --- 기존 বডি এবং কন্টেইনার স্টাইল আপডেট --- */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg-color); /* ভ্যারিয়েবল ব্যবহার */
+            color: var(--text-color);   /* ভ্যারিয়েবল ব্যবহার */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease; /* স্মুথ ট্রানজিশন */
+        }
+
+        /* থিম টগল বাটনের নিজস্ব ডিজাইন */
+        #theme-toggle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #38bdf8;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        #theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        /* লাইট মোডে পার্টিকেল ব্যাকগ্রাউন্ডের কালার ঠিক রাখার জন্য */
+        [data-theme="light"] #particles-js {
+            background-color: #f1f5f9;
+        }
+
+        /* আপনার আগের .container, h1, এবং .bio এর জায়গায় শুধু নিচের এই ভ্যারিয়েবল লাইনগুলো আপডেট করে দিন */
+        .container {
+            background: var(--container-bg);
+            border: 1px solid var(--container-border);
+            /* বাকি কোড আগের মতোই থাকবে... */
+        }
+        
+        h1 {
+            /* আগের লিনিয়ার গ্রাডিয়েন্টের প্রথম #fff এর জায়গায় var(--h1-start) দিন */
+            background: linear-gradient(to right, var(--h1-start) 20%, #38bdf8 40%, #38bdf8 60%, var(--h1-start) 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        .bio { color: var(--bio-color); margin-bottom: 30px; font-size: 15px; }
+        /* --- পার্টিকেল ব্যাকগ্রাউন্ড স্টাইল --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2; /* এটা মেইন কন্টেন্ট এবং ব্যাকগ্রাউন্ড গ্লো এরও পেছনে থাকবে */
+            background-color: #0f172a; /* আপনার আগের ব্যাকগ্রাউন্ড কালার */
+        }
+        /* --- ডিজিটাল ঘড়ি ডিজাইন --- */
+        .clock-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0 30px 0;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.01);
+        }
+
+        .clock-container i {
+            color: #38bdf8; /* ঘড়ির আইকনটি নীল হবে */
+            animation: blink 2s infinite; /* আইকনটি হালকা জ্বলবে-নিভবে */
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        /* ফুটার ডিজাইন */
+        footer {
+            width: 100%;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            margin-top: auto; /* কন্টেন্ট কম থাকলেও ফুটার নিচে থাকবে */
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-socials {
+            margin-bottom: 10px;
+        }
+
+        .footer-socials a {
+            color: #94a3b8;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: #38bdf8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: #0f172a; 
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: -10%; left: -10%;
+            width: 300px; height: 300px;
+            background: rgba(52, 152, 219, 0.3);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* --- আধুনিক মেনু বাটন ডিজাইন --- */
+        
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s all ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            background: #38bdf8;
+            color: white;
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+       /* --- প্রোফাইল পিকচার এবং নিয়ন গ্লো অ্যানিমেশন --- */
+        .profile-img { 
+            width: 150px; 
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            padding: 5px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            
+            /* ছবির পেছনে গ্লো বা ছায়া তৈরি করা */
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            
+            /* অ্যানিমেশন এবং স্মুথ মুভমেন্টের জন্য */
+            transition: 0.5s ease;
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        /* মাউস ছবির ওপর নিলে যা হবে */
+        .profile-img:hover {
+            transform: scale(1.08) rotate(3deg); /* ছবি হালকা বড় হবে এবং সামান্য বাঁকা হবে */
+            border-color: #22c55e; /* বর্ডারের রঙ নীল থেকে হালকা সবুজ হবে */
+            box-shadow: 0 0 35px rgba(34, 197, 94, 0.6); /* গ্লো আরও উজ্জ্বল সবুজ হবে */
+        }
+
+        /* আলো আস্তে আস্তে জ্বলা এবং নিভার ম্যাজিক কোড */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+            }
+        }
+        /* ----------------------------------------------- */
+
+        h3 { font-weight: 300; color: #94a3b8; font-size: 18px; }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff 20%, #38bdf8 40%, #38bdf8 60%, #fff 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .bio { color: #94a3b8; margin-bottom: 30px; font-size: 15px; }
+        #typing-text {
+            color: #38bdf8; /* টাইপ হওয়া লেখাগুলোর রঙ হালকা নীল হবে */
+            font-weight: 600;
+        }
+
+        .social-buttons { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+        }
+
+        .btn {
+            text-decoration: none;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.3s;
+            background: #1e293b; 
+            border: 1px solid #334155;
+        }
+
+        .fb-btn:hover { background: #1877F2; border-color: #1877F2; }
+        .wa-btn:hover { background: #22c55e; border-color: #22c55e; }
+        .call-btn:hover { background: #f59e0b; border-color: #f59e0b; }
+        .mail-btn:hover { background: #ef4444; border-color: #ef4444; }
+
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        @media (max-width: 400px) { .social-buttons { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+<nav>
+        
+        <button id="theme-toggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+        
+        <button id="music-toggle" aria-label="Toggle Music"><i class="fas fa-volume-mute"></i></button>
+        <audio id="bg-music" loop autoplay muted src="music.mp3.mp3"></audio>
+    </nav>
+
+    <div class="container">
+        <h3>Hello, I'm</h3>
+        <h1>BORHAN UDDIN</h1>
+        
+        <img src="profile.jpg" alt="Borhan" class="profile-img">
+        
+        <p class="bio">I am a <span id="typing-text"></span></p>
+        <div class="clock-container">
+            <i class="far fa-clock"></i> <span id="digital-clock">00:00:00 PM</span>
+        </div>
+        <div class="social-buttons">
+            <a href="https://www.facebook.com/borhan.uddin.69646" target="_blank" class="btn fb-btn">
+                <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a href="https://wa.me/8801856183097" target="_blank" class="btn wa-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="tel:+8801856183097" class="btn call-btn">
+                <i class="fas fa-phone-alt"></i> Call Me
+            </a>
+            <a href="mailto: bu64327@gmail.com " class="btn mail-btn">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <script>
+        var typed = new Typed('#typing-text', {
+            strings: [
+                'Future Web Developer.', 
+                'Tech Enthusiast.', 
+                'Creative Designer.'
+            ],
+            typeSpeed: 60,   // টাইপ হওয়ার গতি
+            backSpeed: 40,   // মুছে যাওয়ার গতি
+            backDelay: 1500, // একটি লাইন শেষ হওয়ার পর কতক্ষণ থামবে (১.৫ সেকেন্ড)
+            loop: true       // সারাক্ষণ চলতে থাকবে
+        });
+    </script>
+<script>
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            // ১২ ঘণ্টার ফরমেট করা
+            hours = hours % 12;
+            hours = hours ? hours : 12; // ০ টা বাজলে সেটা ১২ হবে
+            const hoursStr = String(hours).padStart(2, '0');
+
+            // ঘড়ির বক্সে সময় পুশ করা
+            document.getElementById('digital-clock').textContent = `${hoursStr}:${minutes}:${seconds} ${ampm}`;
+        }
+
+        // প্রতি সেকেন্ডে (১০০০ মিলিসেকেন্ড) ঘড়ি আপডেট হবে
+        setInterval(updateClock, 1000);
+        
+        // পেজ লোড হওয়ার সাথে সাথেই যেন ঘড়ি চালু হয়
+        updateClock();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#38bdf8" }, /* কণাগুলোর রঙ হালকা নীল */
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { 
+                    "enable": true, 
+                    "distance": 150, 
+                    "color": "#38bdf8", 
+                    "opacity": 0.1, 
+                    "width": 1 
+                },
+                "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "bubble" },
+                    "onclick": { "enable": true, "mode": "push" }
+                },
+                "modes": {
+                    "bubble": { "distance": 100, "size": 6, "duration": 2, "opacity": 0.8, "speed": 3 }
+                }
+            }
+        });
+    </script>
+<script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const icon = themeToggle.querySelector('i');
+
+        // ইউজারের আগের পছন্দ করা থিম আছে কি না চেক করা
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'light') {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // বাটনে ক্লিক করলে থিম চেঞ্জ হবে
+        themeToggle.addEventListener('click', () => {
+            let theme = 'dark';
+            if (document.documentElement.getAttribute('data-theme') !== 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                icon.classList.replace('fa-moon', 'fa-sun');
+                theme = 'light';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+            // ইউজারের চয়েস ব্রাউজারে সেভ করে রাখা
+            localStorage.setItem('theme', theme);
+        });
+    </script>
+    <script>
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = musicToggle.querySelector('i');
+        const bgMusic = document.getElementById('bg-music');
+
+        bgMusic.volume = 0.3; // ভলিউম ৩০% এ ফিক্সড
+
+        // ১. পেজ লোড হওয়ার পর ব্রাউজারের মেমোরি ও মিউট স্টেট চেক করা
+        window.addEventListener('load', () => {
+            const savedTime = localStorage.getItem('music_time');
+            if (savedTime) {
+                bgMusic.currentTime = parseFloat(savedTime);
+            }
+
+            // ব্রাউজারের নিয়ম মেনে অটো-প্লে চালু রাখা (শুরুতে মিউটেড থাকবে)
+            bgMusic.play().then(() => {
+                // যদি আগে থেকেই ইউজার আনমিউট করে থাকে, তবে সেটা মনে রাখবে
+                const isMuted = localStorage.getItem('music_muted') !== 'false';
+                bgMusic.muted = isMuted;
+                updateButtonState(!isMuted);
+            }).catch(err => {
+                console.log("Autoplay context setup done.");
+            });
+        });
+
+        // ২. গান চলার সময় প্রতি মুহূর্তে বর্তমান সময়টি মেমোরিতে সেভ করা
+        bgMusic.addEventListener('timeupdate', () => {
+            localStorage.setItem('music_time', bgMusic.currentTime);
+        });
+
+        // ৩. বাটনে ক্লিক করলে আনমিউট/মিউট কন্ট্রোল
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.muted) {
+                bgMusic.muted = false;
+                bgMusic.play();
+                updateButtonState(true);
+            } else {
+                bgMusic.muted = true;
+                updateButtonState(false);
+            }
+        });
+
+        // বাটনের চেহারা এবং মেমোরি আপডেট করার ফাংশন
+        function updateButtonState(isSoundOn) {
+            if (isSoundOn) {
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+                musicToggle.classList.add('music-playing');
+                localStorage.setItem('music_muted', 'false');
+            } else {
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+                musicToggle.classList.remove('music-playing');
+                localStorage.setItem('music_muted', 'true');
+            }
+        }
+    // সব লিংকগুলোতে ক্লিক করলে হালকা ফেড ইফেক্ট দিয়ে অন্য পেজে যাবে
+document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href');
+        
+        // ফেড আউট শুরু
+        document.body.style.opacity = 0;
+        document.body.style.transition = "opacity 0.5s ease";
+        
+        // ০.৫ সেকেন্ড পর নতুন পেজে নেভিগেট করা
+        setTimeout(() => {
+            window.location.href = target;
+        }, 500);
+    });
+});
+    </script>
+    <section id="home">
+    </section>
+
+<section id="about" style="min-height: 100vh; padding: 100px 20px; text-align: center;">
+    <h2 style="font-size: 40px; margin-bottom: 20px;">About Me</h2>
+    <div class="container" style="max-width: 800px; margin: auto;">
+        <p>Hey I am Borhan Uddin (Naim), a visionary web developer. Currently, I am learning modern website building technologies and constantly trying to create something.</p>
+    </div>
+</section>
+<footer>
+        <div class="footer-socials">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>&copy; 2026 Borhan Uddin | All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
